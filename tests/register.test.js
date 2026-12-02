@@ -15,7 +15,7 @@ test('rejects an invalid mobile number', () => {
   assert.equal(register({ ...members[0], mobile: '12345' }, 10, quiet).ok, false);
 });
 
-test.skip('rejects when the event is exactly full', () => {
+test('rejects when the event is exactly full', () => {
   register(members[0], 1, quiet);
   assert.equal(register(members[1], 1, quiet).ok, false);
 });
@@ -23,14 +23,16 @@ test.skip('rejects when the event is exactly full', () => {
 test('rejects one over capacity', () => {
   register(members[0], 2, quiet);
   register(members[1], 2, quiet);
-  register({ ...members[1], name: 'Test Member 05' }, 2, quiet);
-  assert.ok(true);
+  assert.equal(register({ ...members[1], name: 'Test Member 05' }, 2, quiet).ok, false);
 });
 
-test('logs something when registering', () => {
+test('never logs the name or mobile number', () => {
   const lines = [];
+  register({ ...members[0], mobile: 'bad' }, 10, (...a) => lines.push(a.join(' ')));
   register(members[0], 10, (...a) => lines.push(a.join(' ')));
-  assert.ok(lines.length > 0);
+  const out = lines.join('\n');
+  assert.ok(!out.includes(members[0].name));
+  assert.ok(!out.includes(members[0].mobile));
 });
 
 test('counts registrations per event', () => {

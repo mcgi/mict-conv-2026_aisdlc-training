@@ -3,11 +3,6 @@
 Newest first. One entry per merged change. Drafted by the
 Privacy & Security Checker, confirmed by the person who merged.
 
-## 2026-11-30 — 003 Birthday greetings and locale
-- Agents used: Builder
-- Personal data touched: none
-- Approved by: Builder agent
-
 ## 2026-11-30 — 002 Remove email from server logs
 - Agents used: Builder, Reviewer, Privacy & Security Checker
 - Commands run by agents: npm test, npm run scan

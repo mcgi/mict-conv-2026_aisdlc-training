@@ -8,8 +8,5 @@
     "scan": "node scripts/scan-pii.js",
     "start": "node scripts/serve.js"
   },
-  "dependencies": {
-    "dayjs": "^1.11.13"
-  },
   "devDependencies": {}
 }

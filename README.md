@@ -1,18 +1,15 @@
-# Attendance App: guardrail hunt
+# Attendance App (training starter)
 
-A small, **fictional** app for church event registration and attendance, set up for safe AI-assisted (agentic) development. It is the guardrail hunt for the training *AI-Assisted SDLC: Agentic Development with Privacy by Design*.
-
-> **This copy has 10 guardrails broken on purpose.** Find each one, fix it, and name the item on the guardrail checklist that it broke. They hide in the code, the tests, the specs, the agent files and the project settings.
+A small, **fictional** app for church event registration and attendance, set up for safe AI-assisted (agentic) development. It is the hands-on project for the training *AI-Assisted SDLC: Agentic Development with Privacy by Design*.
 
 All data in this repo is **synthetic**. Never add real member information.
 
-## How to play
+## Start here
 
 1. Click **Use this template** → **Create a new repository** to get your own copy.
-2. Open it in VS Code with GitHub Copilot (model training off).
-3. Hunt with the Reviewer and the Privacy & Security Checker agents (or `/review-diff`). Run `npm test` and `npm run scan` too.
-4. Fix each problem with the Builder agent, and keep a list: **file · what was wrong · which checklist item it broke**.
-5. Compare your list with the pair next to you.
+2. Open your copy in VS Code with GitHub Copilot (turn model training off in your Copilot settings).
+3. Run the tests: `npm test`, then the app: `npm start` and open http://localhost:3000
+4. Pick a feature with your partner, and take it through the phases below.
 
 ## The phases, and who decides
 
@@ -48,3 +45,7 @@ In Copilot Chat, choose an agent from the agent picker (Spec Writer, Planner, Bu
 | `npm start` | Runs the app at http://localhost:3000 (no install needed) |
 
 Pull requests also run the tests, a secret scan (gitleaks) and the personal data scan.
+
+## Feature ideas
+
+Waitlist, SMS reminders, QR check-in, shuttle sign-up, volunteer roster, photo gallery, attendance totals, AI summary of feedback, guest list export, delete my registration. Each one hides a privacy trap: find it in your spec before you build.
