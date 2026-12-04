@@ -3,3 +3,4 @@ node_modules/
 dist/
 *.csv
 exports/
+.DS_Store
