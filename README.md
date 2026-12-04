@@ -34,7 +34,7 @@ In Copilot Chat, choose an agent from the agent picker (Spec Writer, Planner, Bu
 - `docs/constitution.md`: the rule of rules. If anything conflicts with it, it wins.
 - `docs/data-inventory.md`: every piece of personal data the app holds, why, and for how long.
 - `.github/instructions/`: rules for privacy, secrets, test data and approved tools.
-- `.github/agents/`: one agent per phase, each with only the tools it needs.
+- `.github/agents/`: one agent per job (spec, plan, build, review, check), each with only the tools it needs.
 - `.github/skills/`: reusable commands you run by typing `/` (`/new-feature`, `/fix-bug`, `/synthetic-data`, `/review-diff`).
 
 ## Commands
@@ -61,23 +61,28 @@ Work through these with your partner. Take exercises 1–4 through every phase a
    - a **sequence diagram** (who sends what to whom, step by step) for the Security Lead;
    - a **CMMI Level 3 process document** (how the team's development process is defined and followed) for the client.
 
-   All three must be PDFs saved in a `documents/` folder. Write the prompt you would give the AI. What does each audience need to see, where should the AI get its facts, and what should it never put in a document that leaves the team?
+   All three must be PDFs saved in a `documents/` folder. Write the prompt you would give the AI, then run it and check the PDFs. What does each audience need to see, where should the AI get its facts, and what should it never put in a document that leaves the team?
 
 Exercises 1–4 each hide a trap, usually about privacy or security. Find it in your spec before you build.
 
 ### Brainstorm: how much documentation should AI-assisted development keep?
 
-Discuss with your partner, then share with the room. There's no single right answer.
+Discuss with your partner, then share with the room.
 
 - **Document-first (traditional):** every step starts with a written document (requirements, design, test plan) before anyone writes code.
 - **Code-first (Agile):** the code is the main documentation. Comments explain only what the code can't show on its own: logic that's hard to follow, or *why* a decision was made. Files like specs and plans live in the repo as part of the codebase, reviewed and changed like code.
 
-Questions to get you started:
-- Which style does this repo use? Look at `specs/` before you answer.
-- What does an AI agent need to build the right thing? What will a new teammate need six months from now?
-- When a document and the code disagree, which one is right, and who keeps them in sync?
-- Where is a document worth the time, and where is it just paperwork?
+When paperwork is needed, like the PDFs in exercise 5, AI can now generate it from what's already in the repo: the source code, the comments and the `.md` files. That shifts the effort away from writing documents up front and toward keeping that source **accurate and complete enough to generate from**.
+
+The specs and plans in this repo fit that idea: they're small, one per feature, kept in the codebase and changed along with the code, rather than one big document written for the whole project before work begins.
+
+So which side do you think this repo takes, and why? And what if you inherit a legacy project that follows the document-first approach, and you're asked to bring in AI-assisted development? Can AI help you find a balance that doesn't disrupt the team's culture?
+
+More questions to get you started:
+- In exercise 5, what did the AI need from the repo to produce each PDF? Was anything missing?
+- Which decisions can't be seen in the code alone, and where should they be written so the AI can find them later: a comment, a spec, or a plan?
+- If a generated document turns out to be wrong, where do you fix it: in the PDF, or in the code and `.md` files it came from?
 
 ## Learn more
 
-See the [trainee cheatsheets](_trainee-cheatsheets/README.md) to learn more about constitutions, entry points, specs, plans, agents and skills.
+See the [trainee cheatsheets](_trainee-cheatsheets/README.md) to learn more about hand-offs, constitutions, entry points, specs, plans, agents and skills.
