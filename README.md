@@ -67,21 +67,18 @@ Exercises 1–4 each hide a trap, usually about privacy or security. Find it in 
 
 ### Brainstorm: how much documentation should AI-assisted development keep?
 
-Discuss this in your group.
+Discuss this in your group. Two common styles:
 
 - **Document-first (traditional):** every step starts with a written document (requirements, design, test plan) before anyone writes code.
 - **Code-first (Agile):** the code is the main documentation. Comments explain only what the code can't show on its own: logic that's hard to follow, or *why* a decision was made. Files like specs and plans live in the repo as part of the codebase, reviewed and changed like code.
 
-When paperwork is needed, like the PDFs in exercise 5, AI can now generate it from what's already in the repo: the source code, the comments and the `.md` files. That shifts the effort away from writing documents up front and toward keeping that source **accurate and complete enough to generate from**.
-
-The specs and plans in this repo fit that idea: they're small, one per feature, kept in the codebase and changed along with the code, rather than one big document written for the whole project before work begins.
-
-So which side do you think this repo takes, and why? And what if you inherit a legacy project that follows the document-first approach, and you're asked to bring in AI-assisted development? Can AI help you find a balance that doesn't disrupt the team's culture?
-
-More questions to get you started:
-- In exercise 5, what did the AI need from the repo to produce each PDF? Was anything missing?
-- Which decisions can't be seen in the code alone, and where should they be written so the AI can find them later: a comment, a spec, or a plan?
+Some ideas to get the conversation going:
+- In exercise 5, the AI produced documents from what was already in the repo: the code, the comments and the `.md` files. What did it need for each one? Was anything missing?
+- If documents like these can be generated whenever they're needed, does writing them up front still pay off? Or does the effort shift to keeping the code, comments and specs accurate enough to generate from?
+- The specs and plans in this repo are small, one per feature, and change along with the code. Is that closer to document-first or code-first?
+- Which decisions can't be seen in the code alone? Where should they be written so that people, and AI, can find them later?
 - If a generated document turns out to be wrong, where do you fix it: in the PDF, or in the code and `.md` files it came from?
+- You inherit a legacy project built the traditional, document-first way: every change starts with a requirements or design document, and the team, its managers and its clients are used to reviewing those documents before anything is built. You're asked to move the project to AI-assisted (agentic) development. Can AI help you strike a balance, for example by drafting the documents people expect from the code and specs, so the project gains speed without disrupting the team's culture?
 
 ## Learn more
 
