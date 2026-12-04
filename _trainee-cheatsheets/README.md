@@ -11,13 +11,14 @@ Each one explains one kind of file you'll meet in this repo, shows what it looks
 
 | # | Cheatsheet | Answers | Takes |
 | :--- | :--- | :--- | :--- |
-| 1 | [`constitutions-howto.md`](constitutions-howto.md) | What are the rules nobody may break, how does the AI get them, and why reading them isn't the same as obeying them? | 10 min |
+| 1 | [`handoffs-howto.md`](handoffs-howto.md) | **Start here.** Where do all the `.md` files come from, who reads them, and what happens click by click? | 8 min |
+| 2 | [`constitutions-howto.md`](constitutions-howto.md) | What are the rules nobody may break, how does the AI get them, and why reading them isn't the same as obeying them? | 10 min |
 | ↳ | [`constitution-demo1.md`](constitution-demo1.md) | A full real-world-style constitution to compare with `docs/constitution.md` | 5 min |
-| 2 | [`entrypoints-howto.md`](entrypoints-howto.md) | Which files does each AI tool load **automatically** (`copilot-instructions.md`, `CLAUDE.md`, `AGENTS.md`), and how do they lead it to the rules? | 8 min |
-| 3 | [`specs-howto.md`](specs-howto.md) | **What** are we building, for whom, and why? | 8 min |
-| 4 | [`plans-howto.md`](plans-howto.md) | **How** will we build it, step by step? | 8 min |
-| 5 | [`agents-howto.md`](agents-howto.md) | What does every AI need to know (`AGENTS.md`), and **who** does each job (individual agents)? | 10 min |
-| 6 | [`skills-howto.md`](skills-howto.md) | **How** is a repeatable task done (`/new-feature`, `/review-diff`)? | 7 min |
+| 3 | [`entrypoints-howto.md`](entrypoints-howto.md) | Which files does each AI tool load **automatically** (`copilot-instructions.md`, `CLAUDE.md`, `AGENTS.md`), and how do they lead it to the rules? | 8 min |
+| 4 | [`specs-howto.md`](specs-howto.md) | **What** are we building, for whom, and why? | 8 min |
+| 5 | [`plans-howto.md`](plans-howto.md) | **How** will we build it, step by step? | 8 min |
+| 6 | [`agents-howto.md`](agents-howto.md) | What does every AI need to know (`AGENTS.md`), and **who** does each job (individual agents)? | 10 min |
+| 7 | [`skills-howto.md`](skills-howto.md) | **How** is a repeatable task done (`/new-feature`, `/review-diff`)? | 7 min |
 
 ---
 
