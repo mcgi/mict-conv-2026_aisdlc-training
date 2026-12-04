@@ -24,21 +24,33 @@ Each one explains one kind of file you'll meet in this repo, shows what it looks
 
 ## How the Pieces Fit Together
 
+This is the order things are **loaded and used** in a session:
+
 ```text
-docs/constitution.md      The rules. Overrides everything below.
+YOU open Copilot Chat or Claude Code
         │
-Entry points              Loaded automatically, point to the rules:
-  .github/copilot-instructions.md (Copilot) · CLAUDE.md (Claude Code)
-AGENTS.md                 House rules every AI reads: commands, folders, boundaries.
+        ▼
+Entry points              Loaded AUTOMATICALLY by the tool at the start:
+                          .github/copilot-instructions.md (Copilot) · AGENTS.md · CLAUDE.md (Claude Code)
+        │  they point to
+        ▼
+docs/constitution.md      The rules. Read only because an entry point says "read this first".
+.github/instructions/     Area rules, loaded automatically for matching files (applyTo).
         │
-.github/agents/           WHO does each job (Spec Writer, Planner, Builder, Reviewer, Checker).
-.github/skills/           HOW repeatable tasks are done (/new-feature, /fix-bug, /review-diff).
+        ▼
+YOU pick an agent or type a /skill
+  .github/agents/         WHO does each job (Spec Writer, Planner, Builder, Reviewer, Checker).
+  .github/skills/         HOW repeatable tasks are done (/new-feature, /fix-bug, /review-diff).
         │
+        ▼
 specs/<id>/spec.md        WHAT and WHY  ── approved by a person
 specs/<id>/plan.md        HOW           ── approved by a person
         │
+        ▼
 code + tests  →  checks (tests, scans)  →  a person decides the merge
 ```
+
+**Loading order is not authority.** The entry points are read *first*, but the constitution has the *final say*: if an entry point, agent, skill or prompt ever conflicts with `docs/constitution.md`, the constitution wins. Think of a new employee: the welcome note on their desk is the first thing they read, but the company policy it points to is what actually rules.
 
 ---
 

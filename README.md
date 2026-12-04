@@ -50,14 +50,33 @@ Pull requests also run the tests, a secret scan (gitleaks) and the personal data
 
 ## Trainee exercises
 
-Work through these with your partner. Take each one through every phase above, starting with a spec (`/new-feature`). Yes, even the new agent in exercise 3 gets a spec first.
+Work through these with your partner. Take exercises 1–4 through every phase above, starting with a spec (`/new-feature`). Yes, even the new agent in exercise 3 gets a spec first. Exercise 5 is about writing a prompt.
 
 1. **Enhancement: add color themes.** Let users switch the app between a light and a dark theme.
 2. **New feature: require an email address.** Make email a required field on the registration form. Check `docs/data-inventory.md` and spec 001 first: what does this new field mean for privacy?
 3. **New agent: Security.** Create `.github/agents/security.agent.md`, an agent that enforces the security rules whenever a new page is added under `/admin`: only signed-in organizers can open it, no personal data in URLs, logs or error messages, and everything in `docs/constitution.md`.
 4. **New feature: an `/admin` page.** Build a page where organizers can see the names of everyone currently registered. The Security agent from exercise 3 must review it before it's merged.
+5. **Prompt challenge: documents for three audiences.** Your manager asks you for three documents about the Registration App:
+   - a **flowchart** of how registration works, to present to the CEO;
+   - a **sequence diagram** (who sends what to whom, step by step) for the Security Lead;
+   - a **CMMI Level 3 process document** (how the team's development process is defined and followed) for the client.
 
-Each exercise hides a trap, usually about privacy or security. Find it in your spec before you build.
+   All three must be PDFs saved in a `documents/` folder. Write the prompt you would give the AI. What does each audience need to see, where should the AI get its facts, and what should it never put in a document that leaves the team?
+
+Exercises 1–4 each hide a trap, usually about privacy or security. Find it in your spec before you build.
+
+### Brainstorm: how much documentation should AI-assisted development keep?
+
+Discuss with your partner, then share with the room. There's no single right answer.
+
+- **Document-first (traditional):** every step starts with a written document (requirements, design, test plan) before anyone writes code.
+- **Code-first (Agile):** the code is the main documentation. Comments explain only what the code can't show on its own: logic that's hard to follow, or *why* a decision was made. Files like specs and plans live in the repo as part of the codebase, reviewed and changed like code.
+
+Questions to get you started:
+- Which style does this repo use? Look at `specs/` before you answer.
+- What does an AI agent need to build the right thing? What will a new teammate need six months from now?
+- When a document and the code disagree, which one is right, and who keeps them in sync?
+- Where is a document worth the time, and where is it just paperwork?
 
 ## Learn more
 
