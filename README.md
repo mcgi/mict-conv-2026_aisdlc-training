@@ -11,7 +11,7 @@ All data in this repo is **synthetic**. Never add real personal information.
 1. Click **Use this template** → **Create a new repository** to get your own copy.
 2. Open your copy in VS Code with GitHub Copilot (turn model training off in your Copilot settings).
 3. Run the tests: `npm test`, then the app: `npm start` and open http://localhost:3000
-4. Pick a feature with your partner, and take it through the phases below.
+4. Pick a feature with your group, and take it through the phases below.
 
 ## The phases, and who decides
 
@@ -50,7 +50,7 @@ Pull requests also run the tests, a secret scan (gitleaks) and the personal data
 
 ## Trainee exercises
 
-Work through these with your partner. Take exercises 1–4 through every phase above, starting with a spec (`/new-feature`). Yes, even the new agent in exercise 3 gets a spec first. Exercise 5 is about writing a prompt.
+Work through these as a group. Assign the three person roles from the table above (privacy reviewer, project lead and named reviewer) to members of your group. Take exercises 1–4 through every phase above, starting with a spec (`/new-feature`). Yes, even the new agent in exercise 3 gets a spec first. Exercise 5 is about writing a prompt.
 
 1. **Enhancement: add color themes.** Let users switch the app between a light and a dark theme.
 2. **New feature: require an email address.** Make email a required field on the registration form. Check `docs/data-inventory.md` and spec 001 first: what does this new field mean for privacy?
@@ -67,7 +67,7 @@ Exercises 1–4 each hide a trap, usually about privacy or security. Find it in 
 
 ### Brainstorm: how much documentation should AI-assisted development keep?
 
-Discuss with your partner, then share with the room.
+Discuss this in your group.
 
 - **Document-first (traditional):** every step starts with a written document (requirements, design, test plan) before anyone writes code.
 - **Code-first (Agile):** the code is the main documentation. Comments explain only what the code can't show on its own: logic that's hard to follow, or *why* a decision was made. Files like specs and plans live in the repo as part of the codebase, reviewed and changed like code.
