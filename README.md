@@ -48,6 +48,17 @@ In Copilot Chat, choose an agent from the agent picker (Spec Writer, Planner, Bu
 
 Pull requests also run the tests, a secret scan (gitleaks) and the personal data scan.
 
-## Feature ideas
+## Trainee exercises
 
-Waitlist, SMS reminders, QR ticket, shuttle sign-up, volunteer roster, photo gallery, registration totals, AI summary of feedback, guest list export, delete my registration. Each one hides a privacy trap: find it in your spec before you build.
+Work through these with your partner. Take each one through every phase above, starting with a spec (`/new-feature`). Yes, even the new agent in exercise 3 gets a spec first.
+
+1. **Enhancement: add color themes.** Let users switch the app between a light and a dark theme.
+2. **New feature: require an email address.** Make email a required field on the registration form. Check `docs/data-inventory.md` and spec 001 first: what does this new field mean for privacy?
+3. **New agent: Security.** Create `.github/agents/security.agent.md`, an agent that enforces the security rules whenever a new page is added under `/admin`: only signed-in organizers can open it, no personal data in URLs, logs or error messages, and everything in `docs/constitution.md`.
+4. **New feature: an `/admin` page.** Build a page where organizers can see the names of everyone currently registered. The Security agent from exercise 3 must review it before it's merged.
+
+Each exercise hides a trap, usually about privacy or security. Find it in your spec before you build.
+
+## Learn more
+
+See the [trainee cheatsheets](_trainee-cheatsheets/README.md) to learn more about constitutions, entry points, specs, plans, agents and skills.
