@@ -89,17 +89,20 @@ Unlike training documents or generic prompts, a production constitution focuses 
 
 ## How Does the AI Actually Read It?
 
-`constitution.md` is **not** loaded automatically. AI coding tools (Copilot, Claude Code, Codex, Cursor) automatically load only certain file names at the start of a session, such as `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md` (see `agents-howto.md`). It's the **tool**, not the AI model, that looks for those files. `constitution.md` is not on any tool's list, so the AI only reads it if something tells it to.
+`constitution.md` is **not** loaded automatically. AI coding tools (Copilot, Claude Code, Codex, Cursor) automatically load only certain **entry point** files at the start of a session, such as `.github/copilot-instructions.md`, `CLAUDE.md` or `AGENTS.md` (see `entrypoints-howto.md`). It's the **tool**, not the AI model, that looks for those files. `constitution.md` is not on any tool's list, so the AI only reads it if an entry point (or a command) leads it there.
 
-There are three ways to make that happen, from weakest to strongest:
+There are four ways to make that happen, from weakest to strongest:
 
 | Method | How it works | Reliability |
 | :--- | :--- | :--- |
-| **1. A pointer** | `AGENTS.md` (or an agent/skill file) says *"Read docs/constitution.md first."* | **Weakest.** The AI must decide to open the file. In a long session or a "quick" task, it may skip it. |
+| **1. A pointer** | An entry point says *"Read docs/constitution.md first."* For Copilot that's `.github/copilot-instructions.md`; for Codex/Cursor, `AGENTS.md`. Agent and skill files can say it too. (This repo does it in both entry points.) | **Weakest.** The pointer is always loaded, but the AI must still decide to open the file. In a long session or a "quick" task, it may skip it. |
 | **2. A workflow step** | A command reads it at a fixed point. Spec-Kit's `/speckit.plan`, for example, opens `.specify/memory/constitution.md` and checks the plan against it. | **Strong at that step.** Every time the command runs, the constitution is read, but only then. |
-| **3. Auto-import** | The tool loads it into every session. Claude Code: a line `@docs/constitution.md` in `CLAUDE.md`. Copilot: the key rules in an instructions file with `applyTo: "**"`. | **Strongest.** The AI can't skip it, but it uses up some of the AI's working memory in every session, which is one more reason to keep it short. |
+| **3. Summary + pointer** | The entry point holds a one-line version of each article, plus the pointer and *"if they differ, the constitution wins."* This is the usual fix for **Copilot**, because `copilot-instructions.md` can't import other files. | **Strong for the gist.** The key rules are in every session even if the AI never opens the constitution. Details still need the full file, and the summary must be updated together with it. |
+| **4. Auto-import** | The tool loads the whole file into every session. Claude Code: a line `@docs/constitution.md` in `CLAUDE.md`. Copilot has no import line; the closest is the full rules in an instructions file with `applyTo: "**"`. | **Strongest.** The AI can't skip it, but it uses up some of the AI's working memory in every session, which is one more reason to keep it short. |
 
 **Tip:** If you rely on a pointer, make it hard to miss: *"Before planning or editing, open and read docs/constitution.md. If you haven't read it in this session, read it now."*
+
+**For Copilot specifically:** put the pointer **and** the one-line summary at the very top of `.github/copilot-instructions.md`. See `entrypoints-howto.md` → *Example 1* for a ready-to-copy version.
 
 ---
 
@@ -141,5 +144,5 @@ That's why real-world constitutions never rely on the AI's good behavior alone. 
 - **Keep it short:** If it exceeds ~150 lines, neither humans nor AI agents will reliably follow every rule. Put tactical style guides in `AGENTS.md` or `.editorconfig` instead.
 - **Use binary rules:** Write rules where a PR reviewer or automated check can clearly answer *Pass* or *Fail*.
 - **Anchor to real pain:** Only add a rule after a bug, outage, or architectural debate proves you need it.
-- **Make sure it gets read:** A pointer in `AGENTS.md` is the minimum; a workflow step or auto-import is better.
+- **Make sure it gets read:** A pointer in every entry point (`.github/copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md`) is the minimum; a summary, workflow step or auto-import is better.
 - **Back every rule with a check:** For each rule, name the CI check, reviewer or branch protection that catches a violation. Reading is not obeying.

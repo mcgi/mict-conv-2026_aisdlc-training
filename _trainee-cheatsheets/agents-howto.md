@@ -29,7 +29,7 @@ It's the **tool**, not the AI model, that looks for these files and adds them to
 | Claude Code | `CLAUDE.md` (which can import `AGENTS.md` and other files with `@path`) |
 | Codex, Cursor and others | `AGENTS.md` |
 
-Anything else, **including `docs/constitution.md`**, is read only if one of these files (or an agent or skill) tells the AI to open it. That's why `AGENTS.md` usually points to the constitution in its very first lines. See `constitutions-howto.md` → *How Does the AI Actually Read It?*
+Anything else, **including `docs/constitution.md`**, is read only if one of these files (or an agent or skill) tells the AI to open it. For the full picture of every entry point (`copilot-instructions.md`, `CLAUDE.md`, path-specific instructions) see `entrypoints-howto.md`. That's why `AGENTS.md` usually points to the constitution in its very first lines. See `constitutions-howto.md` → *How Does the AI Actually Read It?*
 
 > **Loaded is not obeyed.** Even an auto-loaded `AGENTS.md` is guidance, not a guarantee. The AI can still forget or ignore a line. Anything that truly matters (no secrets, tests must pass, a person approves the merge) must also be checked by CI, branch protection or a required reviewer.
 

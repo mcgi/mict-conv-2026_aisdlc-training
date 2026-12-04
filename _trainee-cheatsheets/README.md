@@ -13,10 +13,11 @@ Each one explains one kind of file you'll meet in this repo, shows what it looks
 | :--- | :--- | :--- | :--- |
 | 1 | [`constitutions-howto.md`](constitutions-howto.md) | What are the rules nobody may break, how does the AI get them, and why reading them isn't the same as obeying them? | 10 min |
 | ↳ | [`constitution-demo1.md`](constitution-demo1.md) | A full real-world-style constitution to compare with `docs/constitution.md` | 5 min |
-| 2 | [`specs-howto.md`](specs-howto.md) | **What** are we building, for whom, and why? | 8 min |
-| 3 | [`plans-howto.md`](plans-howto.md) | **How** will we build it, step by step? | 8 min |
-| 4 | [`agents-howto.md`](agents-howto.md) | What does every AI need to know (`AGENTS.md`), and **who** does each job (individual agents)? | 10 min |
-| 5 | [`skills-howto.md`](skills-howto.md) | **How** is a repeatable task done (`/new-feature`, `/review-diff`)? | 7 min |
+| 2 | [`entrypoints-howto.md`](entrypoints-howto.md) | Which files does each AI tool load **automatically** (`copilot-instructions.md`, `CLAUDE.md`, `AGENTS.md`), and how do they lead it to the rules? | 8 min |
+| 3 | [`specs-howto.md`](specs-howto.md) | **What** are we building, for whom, and why? | 8 min |
+| 4 | [`plans-howto.md`](plans-howto.md) | **How** will we build it, step by step? | 8 min |
+| 5 | [`agents-howto.md`](agents-howto.md) | What does every AI need to know (`AGENTS.md`), and **who** does each job (individual agents)? | 10 min |
+| 6 | [`skills-howto.md`](skills-howto.md) | **How** is a repeatable task done (`/new-feature`, `/review-diff`)? | 7 min |
 
 ---
 
@@ -25,6 +26,8 @@ Each one explains one kind of file you'll meet in this repo, shows what it looks
 ```text
 docs/constitution.md      The rules. Overrides everything below.
         │
+Entry points              Loaded automatically, point to the rules:
+  .github/copilot-instructions.md (Copilot) · CLAUDE.md (Claude Code)
 AGENTS.md                 House rules every AI reads: commands, folders, boundaries.
         │
 .github/agents/           WHO does each job (Spec Writer, Planner, Builder, Reviewer, Checker).
